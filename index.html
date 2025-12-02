@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Describing Clothing - Lesson 12</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e94560 0%, #c72c41 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .lesson-info {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 1.3em;
+            color: #f39c12;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #e94560;
+            padding-left: 15px;
+        }
+
+        .vocab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .vocab-item {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .vocab-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .vocab-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #764ba2;
+        }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vocab-word {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .audio-btn {
+            background: #f39c12;
+            border: none;
+            font-size: 1.5em;
+            padding: 8px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .vocab-item.active .audio-btn {
+            background: white;
+        }
+
+        .vocab-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .vocab-item.active .vocab-details {
+            display: block;
+        }
+
+        .vocab-details p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .meaning {
+            color: #fff3cd;
+        }
+
+        .vocab-item:not(.active) .meaning {
+            color: #495057;
+        }
+
+        .example {
+            font-style: italic;
+            color: #e0e0e0;
+        }
+
+        .vocab-item:not(.active) .example {
+            color: #6c757d;
+        }
+
+        .functional-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        .functional-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .functional-box p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .functional-box em {
+            color: #e74c3c;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .practice-area {
+            background: #fff3cd;
+            padding: 25px;
+            border-radius: 10px;
+            border: 3px solid #ffc107;
+        }
+
+        .practice-area h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .clothing-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .clothing-item h4 {
+            color: #e94560;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 1.05em;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: #ecf0f1;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #bdc3c7;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .instruction-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .instruction-box p {
+            color: #1565c0;
+            font-size: 1.05em;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .vocab-word {
+                font-size: 1.1em;
+            }
+
+            .audio-btn {
+                font-size: 1.2em;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Describing Clothing</h1>
+            <p>Lesson 12 - Level A1.3</p>
+        </div>
+
+        <div class="lesson-info">
+            <div class="info-item">
+                <strong>⏱️ 100 min</strong>
+                <span>Duration</span>
+            </div>
+            <div class="info-item">
+                <strong>🎯 A1.3</strong>
+                <span>Level</span>
+            </div>
+            <div class="info-item">
+                <strong>🗣️ All Skills</strong>
+                <span>Practice</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="tab-container">
+                <div class="tab active" onclick="showTab('vocabulary')">Vocabulary</div>
+                <div class="tab" onclick="showTab('functional')">Functional Language</div>
+                <div class="tab" onclick="showTab('practice')">Practice</div>
+            </div>
+
+            <div id="vocabulary" class="tab-content active">
+                <div class="instruction-box">
+                    <p>📌 Click on each word to see the meaning and example. Click the 🔊 button to hear the pronunciation.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Size & Fit Vocabulary</h2>
+                    <div class="vocab-list">
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Loose</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('loose')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> Not tight, with extra space</p>
+                                <p class="example"><strong>Example:</strong> "I like to wear loose t-shirts when I sleep."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Oversized</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('oversized')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> Very big, bigger than normal size</p>
+                                <p class="example"><strong>Example:</strong> "She wears an oversized sweater in winter."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Fitted</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('fitted')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> Close to the body, not loose</p>
+                                <p class="example"><strong>Example:</strong> "He wears a fitted shirt to work."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Extra Large</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('extra large')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A size bigger than large (XL)</p>
+                                <p class="example"><strong>Example:</strong> "This jacket is extra large. Do you have a medium?"</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Small</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('small')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A size that is not big</p>
+                                <p class="example"><strong>Example:</strong> "I wear small shirts because I'm short."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Medium</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('medium')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A size between small and large</p>
+                                <p class="example"><strong>Example:</strong> "Can I try the medium size, please?"</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Large</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('large')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A size that is big</p>
+                                <p class="example"><strong>Example:</strong> "My brother wears large pants."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Pattern & Style Vocabulary</h2>
+                    <div class="vocab-list">
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Polka-dot</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('polka dot')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A pattern with round spots or circles</p>
+                                <p class="example"><strong>Example:</strong> "She has a red polka-dot dress."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Floral</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('floral')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A pattern with flowers</p>
+                                <p class="example"><strong>Example:</strong> "My mom loves floral skirts in the summer."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Striped</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('striped')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A pattern with lines</p>
+                                <p class="example"><strong>Example:</strong> "He's wearing a blue and white striped shirt."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Material Vocabulary</h2>
+                    <div class="vocab-list">
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Cotton</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('cotton')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A soft natural fabric from cotton plants</p>
+                                <p class="example"><strong>Example:</strong> "Cotton t-shirts are comfortable in hot weather."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Wool</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('wool')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A warm fabric made from sheep's hair</p>
+                                <p class="example"><strong>Example:</strong> "I need a wool sweater for winter."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Silk</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('silk')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A smooth, shiny, expensive fabric</p>
+                                <p class="example"><strong>Example:</strong> "She wore a beautiful silk dress to the party."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Denim</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('denim')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A strong cotton fabric, usually blue (for jeans)</p>
+                                <p class="example"><strong>Example:</strong> "These denim jeans are very durable."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Polyester</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('polyester')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> A synthetic (man-made) fabric</p>
+                                <p class="example"><strong>Example:</strong> "This polyester shirt doesn't wrinkle easily."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Leather</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('leather')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> Material made from animal skin</p>
+                                <p class="example"><strong>Example:</strong> "He bought a black leather jacket."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Features Vocabulary</h2>
+                    <div class="vocab-list">
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Sleeves</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('sleeves')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> The part of clothing that covers your arms</p>
+                                <p class="example"><strong>Example:</strong> "This shirt has long sleeves."</p>
+                            </div>
+                        </div>
+
+                        <div class="vocab-item" onclick="toggleCard(this)">
+                            <div class="vocab-header">
+                                <span class="vocab-word">Comfy</span>
+                                <button class="audio-btn" onclick="event.stopPropagation(); speakWord('comfy')">🔊</button>
+                            </div>
+                            <div class="vocab-details">
+                                <p class="meaning"><strong>Meaning:</strong> Comfortable (informal way to say comfortable)</p>
+                                <p class="example"><strong>Example:</strong> "These pants are so comfy!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="functional" class="tab-content">
+                <div class="section">
+                    <h2>Functional Language</h2>
+                    
+                    <div class="functional-box">
+                        <h3>Describing Appearance</h3>
+                        <p><em>"That's a comfy-looking sweater!"</em></p>
+                        <p><em>"This shirt feels soft, like cotton."</em></p>
+                        <p><em>"Those jeans are a perfect fit!"</em></p>
+                        <button onclick="speakSentence('That\'s a comfy-looking sweater!')">🔊 Play 1</button>
+                        <button onclick="speakSentence('This shirt feels soft, like cotton.')">🔊 Play 2</button>
+                        <button onclick="speakSentence('Those jeans are a perfect fit!')">🔊 Play 3</button>
+                    </div>
+
+                    <div class="functional-box">
+                        <h3>Asking About Clothing</h3>
+                        <p><em>"Is that leather? It's so stylish!"</em></p>
+                        <p><em>"What size is that?"</em></p>
+                        <p><em>"Does that come in a smaller size?"</em></p>
+                        <button onclick="speakSentence('Is that leather? It\'s so stylish!')">🔊 Play 1</button>
+                        <button onclick="speakSentence('What size is that?')">🔊 Play 2</button>
+                        <button onclick="speakSentence('Does that come in a smaller size?')">🔊 Play 3</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="practice" class="tab-content">
+                <div class="section">
+                    <div class="practice-area">
+                        <h3>Practice: Describe the Clothing</h3>
+                        <p>Look at each clothing item and describe it using size, color, pattern, and material words.</p>
+
+                        <div class="clothing-item">
+                            <h4>👕 Item 1: A T-shirt</h4>
+                            <textarea id="answer1" placeholder="Example: It's a large, blue, striped cotton t-shirt."></textarea>
+                            <button onclick="checkAnswer(1)">Check Answer</button>
+                            <button onclick="clearAnswer(1)">Clear</button>
+                            <div id="feedback1" class="feedback"></div>
+                        </div>
+
+                        <div class="clothing-item">
+                            <h4>👗 Item 2: A Dress</h4>
+                            <textarea id="answer2" placeholder="Describe this dress..."></textarea>
+                            <button onclick="checkAnswer(2)">Check Answer</button>
+                            <button onclick="clearAnswer(2)">Clear</button>
+                            <div id="feedback2" class="feedback"></div>
+                        </div>
+
+                        <div class="clothing-item">
+                            <h4>👖 Item 3: Jeans</h4>
+                            <textarea id="answer3" placeholder="Describe these jeans..."></textarea>
+                            <button onclick="checkAnswer(3)">Check Answer</button>
+                            <button onclick="clearAnswer(3)">Clear</button>
+                            <div id="feedback3" class="feedback"></div>
+                        </div>
+
+                        <div class="clothing-item">
+                            <h4>🧥 Item 4: A Jacket</h4>
+                            <textarea id="answer4" placeholder="Describe this jacket..."></textarea>
+                            <button onclick="checkAnswer(4)">Check Answer</button>
+                            <button onclick="clearAnswer(4)">Clear</button>
+                            <div id="feedback4" class="feedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function toggleCard(card) {
+            const allCards = document.querySelectorAll('.vocab-item');
+            allCards.forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('active');
+                }
+            });
+            card.classList.toggle('active');
+        }
+
+        function speakWord(word) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.rate = 0.8;
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Your browser does not support audio playback.');
+            }
+        }
+
+        function speakSentence(sentence) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(sentence);
+                utterance.rate = 0.85;
+                utterance.lang = 'en-US';
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Your browser does not support audio playback.');
+            }
+        }
+
+        function checkAnswer(itemNum) {
+            const answer = document.getElementById('answer' + itemNum).value.trim();
+            const feedback = document.getElementById('feedback' + itemNum);
+            
+            if (answer.length === 0) {
+                feedback.className = 'feedback show incorrect';
+                feedback.textContent = 'Please write a description first.';
+                return;
+            }
+
+            const keywords = {
+                size: ['loose', 'oversized', 'fitted', 'large', 'small', 'medium', 'extra large'],
+                material: ['cotton', 'wool', 'silk', 'denim', 'polyester', 'leather'],
+                pattern: ['striped', 'floral', 'polka-dot', 'polka dot'],
+                features: ['sleeves', 'comfy', 'soft']
+            };
+
+            const lowerAnswer = answer.toLowerCase();
+            let foundCategories = 0;
+            let foundWords = [];
+
+            for (let category in keywords) {
+                for (let word of keywords[category]) {
+                    if (lowerAnswer.includes(word)) {
+                        foundCategories++;
+                        foundWords.push(word);
+                        break;
+                    }
+                }
+            }
+
+            if (foundCategories >= 2) {
+                feedback.className = 'feedback show correct';
+                feedback.textContent = '✓ Great description! You used: ' + foundWords.join(', ') + '. Try to include color, size, pattern, or material in your descriptions.';
+            } else if (foundCategories === 1) {
+                feedback.className = 'feedback show incorrect';
+                feedback.textContent = '✓ You used: ' + foundWords.join(', ') + '. Try to add more details about the size, color, pattern, or material.';
+            } else {
+                feedback.className = 'feedback show incorrect';
+                feedback.textContent = 'Try to use vocabulary words from the lesson. Describe the size, color, pattern, or material.';
+            }
+        }
+
+        function clearAnswer(itemNum) {
+            document.getElementById('answer' + itemNum).value = '';
+            document.getElementById('feedback' + itemNum).className = 'feedback';
+        }
+    </script>
+</body>
+</html>:
